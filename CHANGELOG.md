@@ -1,5 +1,30 @@
 # Changelog
 
+## [2.0.0](https://github.com/LS-Instruments/op-mcp/compare/v1.1.0...v2.0.0) (2026-12-05)
+
+
+### ⚠ BREAKING CHANGES
+
+* **versioning:** from 2.0.0 the operator interface (command-line options, transports, settings, HTTP headers and endpoints, the Docker image and the entry point openproject_mcp.server:mcp) follows semantic versioning, as docs/versioning.md lists it. The 2.0.0 removals of the SSE transport, of FASTMCP_SERVER_AUTH and of FastMCP's runners are breaking changes under it.
+* **cli:** the SSE transport is removed: `op-mcp --transport sse` now exits with an error. Use `--transport http` and connect clients to http://<host>:<port>/mcp. Running op-mcp through `fastmcp run`, on FastMCP Cloud or through `mcp.http_app()` is no longer documented or supported; use `op-mcp --transport http`, the Docker image, or the entry point
+* **deps:** FASTMCP_SERVER_AUTH is no longer supported (fastmcp 4 does not read it; #281 removes the rest). If it is set without MCP_API_KEYS, op-mcp refuses to start over HTTP or SSE, and a server run another way rejects every request, even with MCP_ALLOW_UNAUTHENTICATED=1. Set MCP_API_KEYS instead.
+
+### Features
+
+* **cli:** remove the SSE transport; document one embedding entry point ([#281](https://github.com/LS-Instruments/op-mcp/issues/281)) ([b79f698](https://github.com/LS-Instruments/op-mcp/commit/b79f698d893ab8f30521b7c4ba570a2d8176faaa))
+
+
+### Packaging
+
+* **deps:** declare what op-mcp imports, drop what it doesn't, set floors and caps ([#289](https://github.com/LS-Instruments/op-mcp/issues/289)) ([07d4087](https://github.com/LS-Instruments/op-mcp/commit/07d4087a2dcd86c592e1889ddf9a88bebdb24432))
+* **deps:** move to fastmcp 4 on mcp 2 ([#262](https://github.com/LS-Instruments/op-mcp/issues/262)) ([4f290b2](https://github.com/LS-Instruments/op-mcp/commit/4f290b242230666069081c3af3842ee22d20302f))
+* **docker:** pin the base images by digest ([#271](https://github.com/LS-Instruments/op-mcp/issues/271)) ([3731393](https://github.com/LS-Instruments/op-mcp/commit/37313930a15e431550f1d82b3b24ea0808e56084))
+
+
+### Documentation
+
+* **versioning:** the operator interface in the semver contract ([#273](https://github.com/LS-Instruments/op-mcp/issues/273)) ([41ef14b](https://github.com/LS-Instruments/op-mcp/commit/41ef14b92e42c0cb1ffdea4fe495d8ef3a6d661e))
+
 ## [1.1.0](https://github.com/LS-Instruments/op-mcp/compare/v1.0.2...v1.1.0) (2026-12-05)
 
 
